@@ -42,7 +42,7 @@ jobs:
 
       - name: Build ${{ matrix.os }} native binary
         # zizmor: ignore[unpinned-uses] -- rewritten to a pinned SHA by release-actions.yml at release time
-        uses: ebullient/workflows/.github/actions/native-build@main
+        uses: ebullient/workflows/.github/actions/native-build@117f05099180932602ffbd3b4c6c0aeded8a3377 # 0.2.4
         with:
           artifact: ${{ inputs.artifact }}
           version: ${{ inputs.version }}

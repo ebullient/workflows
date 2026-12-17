@@ -98,7 +98,7 @@ jobs:
           git checkout -b ${BRANCH}
 
           # Pin internal composite action references to the pre-release commit SHA
-          sed -i "s|native-build@main|native-build@${ACTION_SHA} # ${VERSION}|g" .github/workflows/*.yml
+          sed -i "s|native-build@117f05099180932602ffbd3b4c6c0aeded8a3377 # 0.2.4|native-build@${ACTION_SHA} # ${VERSION}|g" .github/workflows/*.yml
 
           git add .github
           git commit -m "📝 Release ${VERSION}" --allow-empty
