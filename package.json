@@ -1,6 +1,6 @@
 {
   "name": "@ebullient/workflows",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Reusable GitHub Actions workflows and composite actions",
   "private": true,
   "repository": {
