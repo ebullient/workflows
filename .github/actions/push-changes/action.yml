@@ -23,18 +23,25 @@ runs:
   steps:
     - name: Configure Git
       shell: bash
+      env:
+        BOT_NAME: ${{ inputs.bot-name }}
+        BOT_EMAIL: ${{ inputs.bot-email }}
       run: |
-        git config user.name "${{ inputs.bot-name }}"
-        git config user.email "${{ inputs.bot-email }}"
+        git config user.name "${BOT_NAME}"
+        git config user.email "${BOT_EMAIL}"
 
     - name: Push changes
       if: endsWith(github.ref, inputs.branch)
       shell: bash
+      env:
+        FILES: ${{ inputs.files }}
+        COMMIT_MESSAGE: ${{ inputs.commit-message }}
+        BRANCH: ${{ inputs.branch }}
       run: |
-        if [ -z "$(git status --porcelain -- ${{ inputs.files }})" ]; then
+        if [ -z "$(git status --porcelain -- ${FILES})" ]; then
           echo "-- No changes -- "
         else
-          git add ${{ inputs.files }}
-          git commit -m "${{ inputs.commit-message }}"
-          git push origin ${{ inputs.branch }}
+          git add ${FILES}
+          git commit -m "${COMMIT_MESSAGE}"
+          git push origin "${BRANCH}"
         fi
