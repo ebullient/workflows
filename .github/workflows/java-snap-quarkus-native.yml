@@ -49,7 +49,7 @@ jobs:
           docker pull quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-23
           docker save quay.io/quarkus/ubi-quarkus-mandrel-builder-image:jdk-23 -o build-image/mandrel.tar
   
-      - uses: actions/cache/save@9255dc7a253b0ccc959486e2bca901246202afeb # v5.0.1
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache-save
         if: always()
         with:
