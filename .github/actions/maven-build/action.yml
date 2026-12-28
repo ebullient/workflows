@@ -10,7 +10,7 @@ inputs:
     required: true
   java-version:
     description: 'Java version to use'
-    default: '17'
+    default: '25'
   java-distribution:
     description: 'Java distribution to use'
     default: 'temurin'

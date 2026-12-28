@@ -8,9 +8,12 @@ inputs:
   version:
     description: 'Artifact version'
     required: true
+  java-version:
+    description: 'Java version'
+    default: '25'
   native-java-version:
     description: 'Java version to use for native builds'
-    default: '23'
+    default: '25.4'
   distribution:
     description: 'GraalVM distribution to use'
     default: 'graalvm-community'
@@ -30,7 +33,8 @@ runs:
     - uses: graalvm/setup-graalvm@7a1da54cb7fdef4ea19f6ecdfa9ecf59dc5a48fe # v1.3.6
       with:
         distribution: ${{ inputs.distribution }}
-        java-version: ${{ inputs.native-java-version }}
+        version: ${{ inputs.native-java-version }}
+        java-version: ${{ inputs.java-version }}
         github-token: ${{ github.token }}
         cache: 'maven'
 

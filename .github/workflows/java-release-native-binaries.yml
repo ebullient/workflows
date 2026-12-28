@@ -10,15 +10,20 @@ on:
       version:
         required: true
         type: string
+      java_version:
+        required: false
+        type: string
       native_java_version:
         required: false
         type: string
-        default: '25'
+      distribution:
+        description: 'GraalVM distribution to use'
+        type: string
+        default: 'graalvm-community'
 
 env:
   GH_BOT_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
   GH_BOT_NAME: "GitHub Action"
-  GRAALVM_DIST: graalvm-community
 
 permissions: {}
 
@@ -46,8 +51,9 @@ jobs:
         with:
           artifact: ${{ inputs.artifact }}
           version: ${{ inputs.version }}
+          java-version: ${{ inputs.java_version }}
           native-java-version: ${{ inputs.native_java_version }}
-          distribution: ${{ env.GRAALVM_DIST }}
+          distribution: ${{ inputs.distribution }}
           maven-opts: "-Xmx1g"
           maven-args: "-DskipTests -DskipITs"
           matrix-os: ${{ matrix.os }}
