@@ -30,7 +30,7 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - uses: graalvm/setup-graalvm@7a1da54cb7fdef4ea19f6ecdfa9ecf59dc5a48fe # v1.3.6
+    - uses: graalvm/setup-graalvm@aa9f8f0403ea5923f3136e7d965d41f98c28ac37 # v1.6.11
       with:
         distribution: ${{ inputs.distribution }}
         version: ${{ inputs.native-java-version }}
@@ -47,14 +47,14 @@ runs:
         ./mvnw -B -ntp verify -Dnative -DskipFormat ${MAVEN_ARGS}
 
     - name: Assemble ${{ inputs.matrix-os }} archive
-      uses: jreleaser/release-action@1ff4a6846b24cd704afa179ee87a662b4952615b # v2
+      uses: jreleaser/release-action@90ac653bb9c79d11179e65d81499f3f34527dcd5 # 2.5.0
       env:
         JRELEASER_PROJECT_VERSION: ${{ inputs.version }}
       with:
         arguments: assemble --assembler=archive --select-current-platform --output-directory target
 
     - name: Upload ${{ inputs.matrix-os }} archive
-      uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         retention-days: 1
         name: artifacts-native-${{ inputs.matrix-os }}
@@ -64,7 +64,7 @@ runs:
 
     - name: JReleaser output
       if: always()
-      uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: native-image-${{ inputs.matrix-os }}-logs
         path: |

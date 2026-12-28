@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 0
           ref: 'main'
 
-      - uses: graalvm/setup-graalvm@7a1da54cb7fdef4ea19f6ecdfa9ecf59dc5a48fe # v1.3.6
+      - uses: graalvm/setup-graalvm@v1.6.11
         with:
           distribution: ${{ env.GRAALVM_DIST }}
           version: ${{ env.NATIVE_JAVA_VERSION }}
